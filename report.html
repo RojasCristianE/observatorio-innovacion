@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documento Blanco | INATEC</title>
+    <!-- Tailwind CSS with Typography Plugin -->
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <!-- Marked.js for Markdown parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    
+    <!-- Custom Theme Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            900: '#0f172a', /* Deep slate */
+                            800: '#1e293b',
+                            700: '#334155',
+                            accent: '#2563eb', /* Royal Blue */
+                            tech: '#10b981', /* Emerald */
+                            danger: '#ef4444' /* Red */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['Merriweather', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border-radius: 1rem;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-brand-900 border-b-4 border-brand-accent text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-bold tracking-tight text-white flex items-center gap-3">
+                    <svg class="w-6 h-6 text-brand-tech" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    Observatorio de Innovación Tecnológica
+                </h1>
+                <p class="text-sm text-slate-400 mt-1 uppercase tracking-wider font-semibold mb-4">Análisis de Datos 2026 | Dataset Limpio | N=646</p>
+                <!-- Navegación GitHub Pages -->
+                <nav class="flex space-x-6 text-sm">
+                    <a href="index.html" class="text-slate-400 hover:text-white transition-colors pb-1">Dashboard Interactivo</a>
+                    <a href="report.html" class="text-white font-bold border-b-2 border-brand-tech pb-1">Documento Blanco (Whitepaper)</a>
+                </nav>
+            </div>
+            <div class="hidden md:flex flex-col text-right">
+                <span class="text-xs text-slate-400">Estado del Informe</span>
+                <span class="text-sm font-semibold text-brand-tech flex items-center gap-2 justify-end">
+                    <span class="inline-block w-2 h-2 rounded-full bg-brand-tech animate-pulse"></span> Lectura Dinámica
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
+        
+        <div class="glass-panel p-8 md:p-12">
+            <!-- Loader -->
+            <div id="loader" class="flex justify-center items-center py-20 text-brand-accent">
+                <svg class="animate-spin h-10 w-10" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <span class="ml-4 font-semibold text-lg text-slate-600">Cargando métricas y análisis...</span>
+            </div>
+
+            <!-- Markdown Output -->
+            <article id="markdown-content" class="prose prose-slate prose-lg max-w-none prose-headings:text-brand-900 prose-a:text-brand-accent hover:prose-a:text-brand-700 prose-blockquote:border-brand-tech prose-blockquote:bg-slate-50 prose-blockquote:py-1 prose-blockquote:px-4 prose-blockquote:rounded-r-lg prose-blockquote:not-italic prose-blockquote:font-medium hidden">
+                <!-- Content will be injected here -->
+            </article>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-900 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center">
+            <p class="text-slate-500 text-sm">Documento generado con rigor analítico en base a datos directos.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Use Fetch API to get the markdown file
+        fetch('Documento_Blanco.md')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Error al cargar el documento (CORS o archivo no encontrado). Si estás en local, usa un servidor web básico.');
+                }
+                return response.text();
+            })
+            .then(text => {
+                const article = document.getElementById('markdown-content');
+                const loader = document.getElementById('loader');
+                
+                // Parse markdown
+                article.innerHTML = marked.parse(text);
+                
+                // Swap visibility
+                loader.classList.add('hidden');
+                article.classList.remove('hidden');
+            })
+            .catch(error => {
+                const article = document.getElementById('markdown-content');
+                const loader = document.getElementById('loader');
+                
+                loader.classList.add('hidden');
+                article.classList.remove('hidden');
+                article.innerHTML = `
+                    <div class="bg-brand-danger bg-opacity-10 border-l-4 border-brand-danger p-4 rounded text-brand-danger">
+                        <p class="font-bold">Error de Carga</p>
+                        <p>No se pudo cargar <code>Documento_Blanco.md</code>. Si estás probando este archivo localmente con doble-clic, el navegador bloquea la carga por políticas de seguridad (CORS).</p>
+                        <p class="mt-2 text-sm text-slate-600">En GitHub Pages funcionará perfectamente. Para probar en local, abre tu terminal y ejecuta: <br/><code class="bg-slate-200 px-1 py-0.5 rounded text-slate-800 font-mono">python3 -m http.server</code></p>
+                    </div>
+                `;
+                console.error(error);
+            });
+    </script>
+</body>
+</html>
